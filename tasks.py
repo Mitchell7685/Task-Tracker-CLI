@@ -1,4 +1,28 @@
 import argparse
+import json
+import os
+
+tasks_file = 'tasks.json'
+
+# Writes a task to the json file to be saved
+def save_tasks(tasks):
+    with open(tasks_file, 'w') as file:
+        json.dump(tasks, file, indent=4)
+
+# Loads the kson file containing the tasks
+def load_tasks():
+    if not os.path.exists(tasks_file):
+        save_tasks([])
+        return[]
+
+    try:
+        with open(tasks_file, 'r') as file:
+            return json.load(file)
+    except json.JSONDecodeError:
+        raise SystemExit('Error')
+    
+
+print(load_tasks())
 
 parser = argparse.ArgumentParser(description='Task Tracker CLI')
 subparsers = parser.add_subparsers(dest='command', required=True)
